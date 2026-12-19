@@ -875,7 +875,7 @@ class MainActivity : Activity() {
           var marker = document.createElement('meta');
           marker.id = 'omgithub-preload-hints';
           document.head.appendChild(marker);
-          ['https://chatgpt.com', 'https://aistudio.google.com'].forEach(function(origin) {
+          ['https://chatgpt.com', 'https://aistudio.google.com', 'https://chat.deepseek.com', 'https://grok.com'].forEach(function(origin) {
             var dns = document.createElement('link');
             dns.rel = 'dns-prefetch';
             dns.href = origin;
