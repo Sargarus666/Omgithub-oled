@@ -3,7 +3,7 @@
     <application
         android:allowBackup="false"
         android:hardwareAccelerated="true"
-        android:label="AI Web"
+        android:label="OmGithubWeb"
         android:icon="@drawable/ic_omgithub"
         android:roundIcon="@drawable/ic_omgithub"
         android:theme="@android:style/Theme.Material.Light.NoActionBar"
