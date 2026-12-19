@@ -85,8 +85,7 @@ class MainActivity : Activity() {
     private lateinit var scrim: View
     private lateinit var drawer: LinearLayout
     private val prefs by lazy { getSharedPreferences("omgithub", MODE_PRIVATE) }
-    private val homeUrl = "https://omgithub.com"
-    private val githubUrl = "https://github.com"
+    private val homeUrl = "https://chatgpt.com"
     private val bookmarksKey = "browser_bookmarks"
     private var drawerWidthPx = 0
     private var drawerOpen = false
@@ -278,14 +277,16 @@ class MainActivity : Activity() {
                 contentDescription = "OmGithub"
             }, LinearLayout.LayoutParams(dp(38), dp(38)))
             addView(TextView(this@MainActivity).apply {
-                text = "OmGithub"; textSize = 24f
+                text = "AI Web"; textSize = 24f
                 typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
                 setTextColor(foreground()); setPadding(dp(12), dp(2), 0, dp(2))
             })
         })
-        content.addView(label("ПРОСТРАНСТВО"))
-        content.addView(navItem("⌂", "OmGithub", "omgithub.com") { navigate(homeUrl) })
-        content.addView(navItem("⌘", "GitHub", "github.com") { navigate(githubUrl) })
+        content.addView(label("ИИ-ПЛАТФОРМЫ"))
+        content.addView(navItem("✳", "ChatGPT", "chatgpt.com") { navigate(homeUrl) })
+        content.addView(navItem("✦", "Google AI Studio", "aistudio.google.com") { navigate("https://aistudio.google.com/") })
+        content.addView(navItem("◈", "DeepSeek", "chat.deepseek.com") { navigate("https://chat.deepseek.com/") })
+        content.addView(navItem("𝕏", "Grok", "grok.com") { navigate("https://grok.com/") })
         content.addView(label("БИБЛИОТЕКА"))
         content.addView(navItem(if (isBookmarked()) "★" else "☆",
             if (isBookmarked()) "Убрать из избранного" else "Добавить в избранное",
@@ -337,7 +338,7 @@ class MainActivity : Activity() {
         })
         content.addView(settingToggle(
             "Предзагрузка страниц",
-            "Ускорять подключение к OmGithub и GitHub",
+            "Ускорять подключение к AI-сервисам",
             "webview_preload",
             true
         ) { enabled ->
@@ -380,7 +381,7 @@ class MainActivity : Activity() {
                 orientation = LinearLayout.VERTICAL
                 setPadding(dp(12), 0, 0, 0)
                 addView(TextView(this@MainActivity).apply {
-                    text = "OmGithubWeb"
+                    text = "AI Web"
                     textSize = 13f
                     typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
                     setTextColor(foreground())
@@ -779,7 +780,7 @@ class MainActivity : Activity() {
             if (!cookies.isNullOrBlank()) request.addRequestHeader("Cookie", cookies)
             if (!userAgent.isNullOrBlank()) request.addRequestHeader("User-Agent", userAgent)
             request.setTitle(fileName)
-            request.setDescription("Загрузка из OmGithub")
+            request.setDescription("Загрузка из AI Web")
             request.setMimeType(mimeType ?: "application/octet-stream")
             request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
             request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, fileName)
@@ -874,7 +875,7 @@ class MainActivity : Activity() {
           var marker = document.createElement('meta');
           marker.id = 'omgithub-preload-hints';
           document.head.appendChild(marker);
-          ['https://omgithub.com', 'https://github.com'].forEach(function(origin) {
+          ['https://chatgpt.com', 'https://aistudio.google.com'].forEach(function(origin) {
             var dns = document.createElement('link');
             dns.rel = 'dns-prefetch';
             dns.href = origin;
